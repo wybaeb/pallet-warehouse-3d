@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Палетный склад — 3D-модель</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101b25;color:#eff5f8}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;grid-template-rows:auto 1fr}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 30px;background:#13212d;border-bottom:1px solid #334656}
+header h1{font-size:clamp(20px,3vw,29px);letter-spacing:-.03em;margin:0} header p{color:#afc2d0;margin:4px 0 0;font-size:13px}
+main{min-height:0;display:grid;grid-template-columns:285px minmax(0,1fr)}
+aside{padding:25px;background:#13212d;border-right:1px solid #334656;display:flex;flex-direction:column;gap:22px}
+aside h2{font-size:13px;margin:0 0 10px;color:#c5d5df} strong{font-size:26px;letter-spacing:-.04em}
+small{display:block;color:#b9c9d4;line-height:1.55;font-size:13px} .stat{padding-bottom:18px;border-bottom:1px solid #334656}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+button{color:#eff5f8;background:#213445;border:1px solid #496276;border-radius:8px;padding:9px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+button:hover{background:#304d62}button[aria-pressed=true]{background:#0d554b;border-color:#76dec4}button:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid #85edcf;outline-offset:3px}
+.layers label{display:flex;align-items:center;gap:8px;font-size:13px;margin:9px 0;cursor:pointer} input{accent-color:#66cfb6}
+.legend{list-style:none;padding:0;margin:0;color:#c5d5df;font-size:13px}.legend li{display:flex;align-items:center;gap:8px;margin-bottom:8px}.swatch{width:12px;height:12px;border-radius:3px;flex:none}
+.viewport{position:relative;min-width:0;min-height:480px;overflow:hidden;background:#dce7ed}.viewport canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}.viewport canvas:active{cursor:grabbing}
+.hint{position:absolute;bottom:15px;left:15px;pointer-events:none;background:#13212de8;padding:8px 11px;border-radius:7px;line-height:1.45;font-size:12px;color:#eff5f8}
+#error{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;color:#142734;text-align:center}#error[hidden]{display:none}
+@media(max-width:700px){header{padding:12px 15px;gap:10px}main{display:flex;flex-direction:column}.viewport{order:-1;min-height:360px;height:56dvh}aside{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat{padding-bottom:0;border-bottom:0}.hint{bottom:8px;left:8px;font-size:11px}.buttons button{padding:7px 8px}#download{max-width:95px}}
+</style>
+</head>
+<body>
+<header><div><h1>Палетный склад</h1><p>80 × 70 × 30 м · европоддон 800 × 1 200 мм</p></div><button id="download" type="button">Скачать GLB</button></header>
+<main>
+<aside aria-label="Управление моделью">
+  <div class="stat"><strong id="capacity">1 122</strong><small>палетоместа на уровень</small><small>11 двусторонних рядов</small></div>
+  <div><h2>Камера</h2><div class="buttons"><button data-view="orbit" aria-pressed="true">3D</button><button data-view="top" aria-pressed="false">Сверху</button><button data-view="gate" aria-pressed="false">От въезда</button><button id="reset">Сбросить</button></div></div>
+  <div class="layers"><h2>Слои</h2><label><input id="frame" type="checkbox" checked> Габарит здания</label><label><input id="pallets" type="checkbox" checked> Поддоны</label><label><input id="labels" type="checkbox" checked> Подписи</label></div>
+  <div><h2>Зоны</h2><ul class="legend"><li><span class="swatch" style="background:#46c3a6"></span>Въезд · 10 м</li><li><span class="swatch" style="background:#e8bc69"></span>Приёмка</li><li><span class="swatch" style="background:#92bdde"></span>Отгрузка</li></ul></div>
+  <small>Четыре уровня показаны условно. Ширину проездов и ярусность уточняют по технике и габаритам груза.</small>
+</aside>
+<section class="viewport" id="viewport" aria-label="Интерактивная модель склада">
+  <p id="error" hidden role="alert">Для просмотра 3D нужен браузер с WebGL 2.</p>
+  <div class="hint">Перетаскивание — поворот · Колесо или щипок — масштаб<br>Правая кнопка или два пальца — сдвиг</div>
+</section>
+</main>
+<script>/* MODEL_SCRIPT */</script>
+</body></html>
